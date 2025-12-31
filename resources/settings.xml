@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings version="2">
+  <section id="0">
+    <category id="paths" label="Database Paths">
+      <group id="1" label="jClipCorn Database">
+        <setting id="database_path" type="path" label="Database File" help="Path to ClipCornDB.db SQLite database file">
+          <level>0</level>
+          <default></default>
+          <constraints>
+            <allowempty>false</allowempty>
+          </constraints>
+          <control type="button" format="file">
+            <heading>Select Database File</heading>
+          </control>
+        </setting>
+        <setting id="covers_path" type="path" label="Covers Directory" help="Path to directory containing cover images (cover_XXXXX.png)">
+          <level>0</level>
+          <default></default>
+          <constraints>
+            <allowempty>false</allowempty>
+          </constraints>
+          <control type="button" format="path">
+            <heading>Select Covers Directory</heading>
+          </control>
+        </setting>
+      </group>
+    </category>
+  </section>
+</settings>

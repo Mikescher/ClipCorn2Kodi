@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="metadata.jclipcorn"
+       name="jClipCorn Database"
+       version="0.1.0"
+       provider-name="ClipCorn2Kodi">
+
+  <requires>
+    <import addon="xbmc.metadata" version="2.1.0"/>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+
+  <!-- Movie Scraper Extension Point -->
+  <extension point="xbmc.metadata.scraper.movies"
+             library="python/scraper_movies.py"/>
+
+  <!-- TV Show Scraper Extension Point -->
+  <extension point="xbmc.metadata.scraper.tvshows"
+             library="python/scraper_tvshows.py"/>
+
+  <!-- Addon Metadata -->
+  <extension point="xbmc.addon.metadata">
+    <reuselanguageinvoker>true</reuselanguageinvoker>
+    <summary lang="en_GB">Metadata provider from jClipCorn SQLite database</summary>
+    <description lang="en_GB">Provides movie and TV show metadata from an existing jClipCorn database. Matches media files by path suffix and returns metadata including title, year, genres, ratings, and cover artwork.</description>
+    <platform>all</platform>
+    <license>GPL-2.0-or-later</license>
+    <assets>
+      <icon>resources/icon.png</icon>
+    </assets>
+  </extension>
+</addon>
