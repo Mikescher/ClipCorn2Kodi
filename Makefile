@@ -1,11 +1,35 @@
+ADDON_ID = metadata.jclipcorn
+ADDON_FILES = addon.xml LICENSE.txt python resources
+VERSION = $(shell grep -oP '<addon[^>]+version="\K[^"]+' addon.xml)
+ZIP_NAME = $(ADDON_ID)-$(VERSION).zip
 
 zip:
-	zip -r metadata.jclipcorn.zip . -x ".git/*" -x "*.pyc" -x "__pycache__/*"
+	rm -rf $(ADDON_ID) $(ADDON_ID)-*.zip || true
+	mkdir -p $(ADDON_ID)
+	cp -r $(ADDON_FILES) $(ADDON_ID)/
+	zip -r $(ZIP_NAME) $(ADDON_ID)
+	rm -rf $(ADDON_ID)
 
-install:
-	SSHPASS="libreelec" sshpass -e ssh "root@libreelec.fritz.box" "mkdir -p  '/storage/.kodi/addons/metadata.jclipcorn/'"
-	SSHPASS="libreelec" sshpass -e ssh "root@libreelec.fritz.box" "rm    -rf '/storage/.kodi/addons/metadata.jclipcorn/'"
-	SSHPASS="libreelec" sshpass -e ssh "root@libreelec.fritz.box" "mkdir -p  '/storage/.kodi/addons/metadata.jclipcorn/'"
-	SSHPASS="libreelec" sshpass -e scp -r . 'root@libreelec.fritz.box:/storage/.kodi/addons/metadata.jclipcorn/'
+install_zip:
+	rm -rf $(ADDON_ID) $(ADDON_ID)-*.zip || true
+	mkdir -p $(ADDON_ID)
+	cp -r $(ADDON_FILES) $(ADDON_ID)/
+	zip -r $(ZIP_NAME) $(ADDON_ID)
+	rm -rf $(ADDON_ID)
+	SSHPASS="libreelec" sshpass -e scp $(ZIP_NAME) 'root@libreelec.fritz.box:/storage/$(ZIP_NAME)'
+
+install_direct:
+	SSHPASS="libreelec" sshpass -e ssh "root@libreelec.fritz.box" "rm -rf '/storage/.kodi/addons/metadata.jclipcorn/'"
+	SSHPASS="libreelec" sshpass -e ssh "root@libreelec.fritz.box" "mkdir -p '/storage/.kodi/addons/metadata.jclipcorn/'"
+	SSHPASS="libreelec" sshpass -e scp -r $(ADDON_FILES) 'root@libreelec.fritz.box:/storage/.kodi/addons/metadata.jclipcorn/'
 	SSHPASS="libreelec" sshpass -e ssh "root@libreelec.fritz.box" "shutdown -r now"
+
+logs:
+	@SSHPASS="libreelec" sshpass -e ssh "root@libreelec.fritz.box" "cat /storage/.kodi/temp/kodi.log | grep -i jclipcorn"
+
+logs_all:
+	@SSHPASS="libreelec" sshpass -e ssh "root@libreelec.fritz.box" "cat /storage/.kodi/temp/kodi.log"
+
+ssh:
+	@SSHPASS="libreelec" sshpass -e ssh -t "root@libreelec.fritz.box" "cd '/storage/.kodi/addons/' ; bash --login"
 

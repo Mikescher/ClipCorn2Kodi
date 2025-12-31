@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<addon id="metadata.jclipcorn" name="ClipCorn Source" version="0.2.0" provider-name="ClipCorn2Kodi">
+<addon id="metadata.jclipcorn" name="ClipCorn Source" version="0.3.0" provider-name="ClipCorn2Kodi">
 
   <requires>
     <import addon="xbmc.metadata" version="2.1.0"/>
