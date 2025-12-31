@@ -49,10 +49,11 @@ Thumbs.db
 # Kodi
 *.pyo
 
-# Claude Code conversation exports
-*.txt
-!LICENSE.txt
-
 # Local testing
 *.db
 test/
+
+
+######################
+
+metadata.jclipcorn.zip

@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="metadata.jclipcorn"
-       name="jClipCorn Database"
-       version="0.1.0"
-       provider-name="ClipCorn2Kodi">
+
+<addon id="metadata.jclipcorn" name="ClipCorn Source" version="0.2.0" provider-name="ClipCorn2Kodi">
 
   <requires>
     <import addon="xbmc.metadata" version="2.1.0"/>
@@ -10,12 +8,10 @@
   </requires>
 
   <!-- Movie Scraper Extension Point -->
-  <extension point="xbmc.metadata.scraper.movies"
-             library="python/scraper_movies.py"/>
+  <extension point="xbmc.metadata.scraper.movies" library="python/scraper_movies.py"/>
 
   <!-- TV Show Scraper Extension Point -->
-  <extension point="xbmc.metadata.scraper.tvshows"
-             library="python/scraper_tvshows.py"/>
+  <extension point="xbmc.metadata.scraper.tvshows" library="python/scraper_tvshows.py"/>
 
   <!-- Addon Metadata -->
   <extension point="xbmc.addon.metadata">
