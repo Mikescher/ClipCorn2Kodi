@@ -6,6 +6,9 @@
         <setting id="database_path" type="path" label="30002" help="30003">
           <level>0</level>
           <default></default>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
           <control type="button" format="file">
             <heading>30006</heading>
           </control>
@@ -13,6 +16,9 @@
         <setting id="covers_path" type="path" label="30004" help="30005">
           <level>0</level>
           <default></default>
+          <constraints>
+            <allowempty>true</allowempty>
+          </constraints>
           <control type="button" format="path">
             <heading>30007</heading>
           </control>
