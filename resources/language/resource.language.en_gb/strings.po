@@ -16,33 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgctxt "#30000"
-msgid "Database Paths"
+msgid "Settings"
 msgstr ""
 
 msgctxt "#30001"
-msgid "jClipCorn Database"
-msgstr ""
-
-msgctxt "#30002"
 msgid "Database File"
-msgstr ""
-
-msgctxt "#30003"
-msgid "Path to ClipCornDB.db SQLite database file"
-msgstr ""
-
-msgctxt "#30004"
-msgid "Covers Directory"
-msgstr ""
-
-msgctxt "#30005"
-msgid "Path to directory containing cover images"
-msgstr ""
-
-msgctxt "#30006"
-msgid "Select Database File"
-msgstr ""
-
-msgctxt "#30007"
-msgid "Select Covers Directory"
 msgstr ""

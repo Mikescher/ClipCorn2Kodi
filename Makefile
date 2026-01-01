@@ -33,3 +33,13 @@ logs_all:
 ssh:
 	@SSHPASS="libreelec" sshpass -e ssh -t "root@libreelec.fritz.box" "cd '/storage/.kodi/addons/' ; bash --login"
 
+inc_version:
+	@OLD_VER=$$(grep -oP '<addon[^>]+version="\K[^"]+' addon.xml); \
+	MAJOR=$$(echo $$OLD_VER | cut -d. -f1); \
+	MINOR=$$(echo $$OLD_VER | cut -d. -f2); \
+	PATCH=$$(echo $$OLD_VER | cut -d. -f3); \
+	NEW_PATCH=$$((PATCH + 1)); \
+	NEW_VER="$$MAJOR.$$MINOR.$$NEW_PATCH"; \
+	sed -i "s/version=\"$$OLD_VER\"/version=\"$$NEW_VER\"/" addon.xml; \
+	echo "Version: $$OLD_VER -> $$NEW_VER"
+
