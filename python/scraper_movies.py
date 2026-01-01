@@ -45,6 +45,10 @@ def get_settings():
     """Get addon settings."""
     database_path = ADDON.getSettingString('database_path')
     covers_path = Path(database_path).parent.parent / 'cover' if database_path else ''
+    
+    log(f'Database path: {database_path}', xbmc.LOGDEBUG)
+    log(f'Covers path: {covers_path}', xbmc.LOGDEBUG)
+
     return {
         'database_path': database_path,
         'covers_path': str(covers_path),
@@ -92,7 +96,7 @@ def handle_find(params, handle):
     year_str = params.get('year', '')
     year = int(year_str) if year_str.isdigit() else None
 
-    log(f'find: title="{title}", year="{year}"')
+    log(f'find: title="{title}", params="{params}"')
 
     settings = get_settings()
     db = get_database()

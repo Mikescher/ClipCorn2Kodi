@@ -16,6 +16,8 @@ import xbmcgui
 import xbmcplugin
 import xbmcaddon
 
+from pathlib import Path
+
 # Add lib directory to path
 ADDON = xbmcaddon.Addon()
 ADDON_PATH = ADDON.getAddonInfo('path')
@@ -42,9 +44,12 @@ def get_params():
 
 def get_settings():
     """Get addon settings."""
+    database_path = ADDON.getSettingString('database_path')
+    covers_path = Path(database_path).parent.parent / 'cover' if database_path else ''
+    
     return {
-        'database_path': ADDON.getSettingString('database_path'),
-        'covers_path': ADDON.getSettingString('covers_path'),
+        'database_path': database_path,
+        'covers_path': str(covers_path),
     }
 
 

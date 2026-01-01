@@ -7,14 +7,14 @@
       <group id="1">
 
 
-        <setting id="database_path" type="file" label="30001">
+        <setting id="database_path" type="path" label="30002">
           <level>0</level>
           <default></default>
           <constraints>
             <allowempty>true</allowempty>
           </constraints>
           <control type="button" format="file">
-            <heading>30001</heading>
+            <heading>30002</heading>
           </control>
         </setting>
 
