@@ -438,8 +438,8 @@ def run():
     params = get_params()
     action = params.get('action', '')
 
-    log(f'TV scraper called: action={action}', xbmc.LOGDEBUG)
-    log(f'Full params: {params}', xbmc.LOGDEBUG)
+    log(f'TV scraper called: action={action}', xbmc.LOGINFO)
+    log(f'Full params: {params}', xbmc.LOGINFO)
 
     if action == 'find':
         handle_find(params, handle)

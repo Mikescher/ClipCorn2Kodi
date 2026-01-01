@@ -41,13 +41,19 @@ def get_params():
     return params
 
 
-def get_settings():
+def get_settings(params):
     """Get addon settings."""
-    database_path = ADDON.getSettingString('database_path')
+    path_settings = params.get('pathSettings', '{}')
+
+    log(f'Path settings: {path_settings}', xbmc.LOGINFO)
+
+    ps = json.loads(path_settings)
+
+    database_path = ps['database_path'] if 'database_path' in ps else ''
     covers_path = Path(database_path).parent.parent / 'cover' if database_path else ''
-    
-    log(f'Database path: {database_path}', xbmc.LOGDEBUG)
-    log(f'Covers path: {covers_path}', xbmc.LOGDEBUG)
+
+    log(f'Database path: {database_path}', xbmc.LOGINFO)
+    log(f'Covers path: {covers_path}', xbmc.LOGINFO)
 
     return {
         'database_path': database_path,
@@ -55,9 +61,9 @@ def get_settings():
     }
 
 
-def get_database():
+def get_database(params):
     """Create database connection from settings."""
-    settings = get_settings()
+    settings = get_settings(params)
     db_path = settings['database_path']
     if not db_path:
         log('Database path not configured!', xbmc.LOGWARNING)
@@ -98,8 +104,8 @@ def handle_find(params, handle):
 
     log(f'find: title="{title}", params="{params}"')
 
-    settings = get_settings()
-    db = get_database()
+    settings = get_settings(params)
+    db = get_database(params)
 
     if not db:
         log('Cannot search - database not configured', xbmc.LOGWARNING)
@@ -171,8 +177,8 @@ def handle_getdetails(params, handle):
         log('No movie ID in URL', xbmc.LOGERROR)
         return
 
-    settings = get_settings()
-    db = get_database()
+    settings = get_settings(params)
+    db = get_database(params)
 
     if not db:
         return
@@ -275,8 +281,8 @@ def handle_getartwork(params, handle):
         xbmcplugin.setResolvedUrl(handle, True, listitem)
         return
 
-    settings = get_settings()
-    db = get_database()
+    settings = get_settings(params)
+    db = get_database(params)
 
     if not db:
         listitem = xbmcgui.ListItem(offscreen=True)
@@ -345,8 +351,8 @@ def run():
     params = get_params()
     action = params.get('action', '')
 
-    log(f'Movie scraper called: action={action}', xbmc.LOGDEBUG)
-    log(f'Full params: {params}', xbmc.LOGDEBUG)
+    log(f'Movie scraper called: action={action}', xbmc.LOGINFO)
+    log(f'Full params: {params}', xbmc.LOGINFO)
 
     if action == 'find':
         handle_find(params, handle)
